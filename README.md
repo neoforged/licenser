@@ -91,11 +91,13 @@ The plugin can be configured using the `license` extension on the project.
         // Apply special license header to one source file
         matching('**/ThirdPartyLibrary.java') {
             header = file('THIRDPARTY-LICENSE.txt')
+            it
         }
         
         // Apply special license header to matching source files
-        matching(includes: ['**/thirdpartylibrary/**', '**/ThirdPartyLibrary.java']) {
+        matching({ include(['**/thirdpartylibrary/**', '**/ThirdPartyLibrary.java']) }) {
             header = file('THIRDPARTY-LICENSE.txt')
+            it
         }
     }
     ```
